@@ -10,8 +10,8 @@ yarn add @crowdin/ota-client i18next
 
 ## Initialization
 
-To properly initialize i18next you need to load needed information from Crowdin distribution beforehand.
-Here is one of the possible ways to do it:
+To properly initialize i18next you need to load needed information from Crowdin distribution beforehand.  
+Here is one of the possible ways of how to do it:
 
 ```typescript
 import otaClient from '@crowdin/ota-client';
