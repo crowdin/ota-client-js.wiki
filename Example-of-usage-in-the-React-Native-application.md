@@ -1,1 +1,29 @@
-//TODO
+## Installation
+
+```bash
+npm install @crowdin/ota-client
+# or
+yarn add @crowdin/ota-client
+```
+
+## Client initialization
+
+```typescript
+import OtaClient from '@crowdin/ota-client';
+
+const otaClient = new OtaClient('{distribution_hash}');
+```
+
+## Integration with `react-native-localization`
+
+```typescript
+import LocalizedStrings from 'react-native-localization';
+
+//localizedStrings is an instance of translations which is used across whole application
+async function build(localizedStrings: LocalizedStrings) {
+    const translations = await otaClient.getStrings();
+    localizedStrings.setContent(translations);
+}
+```
+
+Fully running example can be found [here](https://github.com/crowdin/react-native-sdk/tree/feat/ota-client-js-integration/example).
