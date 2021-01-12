@@ -26,4 +26,4 @@ async function build(localizedStrings: LocalizedStrings) {
 }
 ```
 
-Fully running example can be found [here](https://github.com/crowdin/react-native-sdk/tree/feat/ota-client-js-integration/example).
+A fully working example can be found [here](https://github.com/crowdin/react-native-sdk/tree/feat/ota-client-js-integration/example).
