@@ -8,39 +8,40 @@ npm install @crowdin/ota-client i18next
 yarn add @crowdin/ota-client i18next
 ```
 
-## Initialization
+## Usage
 
-To properly initialize i18next you need to load needed information from Crowdin distribution beforehand.  
-Here is one of the possible ways of how to do it:
+In order to integrate Crowdin OTA client with i18next we can write tiny [plugin](https://www.i18next.com/misc/creating-own-plugins):
 
 ```typescript
 import otaClient from '@crowdin/ota-client';
 import i18next from 'i18next';
 
-const client = new otaClient('{distribution_hash}');
+class CrowdinOtaI18next {
 
-async function init() {
-    //load needed information from Crowdin distribution
-    const languages = await client.listLanguages();
-    const translations = await client.getStrings();
-    const resources = {};
-    for (const lngCode in translations) {
-        resources[lngCode] = {
-            translation: translations[lngCode]
-        };
+    constructor(hash) {
+        this.type = 'backend';
+        this.otaClient = new otaClient(hash);
     }
-    //initialize i18next
-    await i18next.init({
-        lng: languages[0],
-        supportedLngs: languages,
-        resources
-    });
-    //i18next now can be used to translate your application
-    console.log(i18next.store.data);
-    document.getElementById('output').innerHTML = i18next.t('key');
+
+    read(language, namespace, callback) {
+        this.otaClient
+            .getStringsByLocale(undefined, language)
+            .then((value) => callback(null, value))
+            .catch((e) => callback(e, null));
+    }
 }
 
-init();
+const module = new CrowdinOtaI18next('{hash}');
+const i18nextOptions = {
+    lng: 'uk',
+    fallbackLng: false
+};
+
+i18next
+    .use(module)
+    .init(i18nextOptions, () => {
+        document.getElementById('output').innerHTML = i18next.t('key')
+    });
 ```
 
 
